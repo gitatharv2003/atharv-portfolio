@@ -1,102 +1,155 @@
-import { AnimatePresence, motion } from "framer-motion";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { m, useReducedMotion } from "framer-motion";
 import { Menu, X } from "lucide-react";
 
-const navLinks = [
-  { label: "About", href: "#about" },
+const links = [
+  { label: "Work", href: "#projects" },
   { label: "Skills", href: "#skills" },
-  { label: "Projects", href: "#projects" },
+  { label: "About", href: "#about" },
   { label: "Contact", href: "#contact" },
 ];
+const resumeUrl = `${import.meta.env.BASE_URL}resume.pdf`;
 
-const Navbar = () => {
+export default function Navbar() {
   const [open, setOpen] = useState(false);
+  const reducedMotion = useReducedMotion();
+  const buttonRef = useRef(null);
+  const headerRef = useRef(null);
+  const panelRef = useRef(null);
+  const navigationFrame = useRef(0);
+
+  useEffect(() => () => cancelAnimationFrame(navigationFrame.current), []);
+  useEffect(() => {
+    function onKeyDown(event) {
+      if (event.key === "Escape") {
+        buttonRef.current?.focus({ preventScroll: true });
+        setOpen(false);
+      }
+    }
+    function onPointerDown(event) {
+      if (!headerRef.current?.contains(event.target)) {
+        if (panelRef.current?.contains(document.activeElement))
+          buttonRef.current?.focus({ preventScroll: true });
+        setOpen(false);
+      }
+    }
+    const desktop = window.matchMedia("(min-width: 800px)");
+    function onResize() {
+      if (!desktop.matches) return;
+      if (panelRef.current?.contains(document.activeElement))
+        headerRef.current
+          ?.querySelector(".desktop-navigation a")
+          ?.focus({ preventScroll: true });
+      setOpen(false);
+    }
+    if (open) {
+      document.addEventListener("keydown", onKeyDown);
+      document.addEventListener("pointerdown", onPointerDown);
+    }
+    desktop.addEventListener("change", onResize);
+    return () => {
+      document.removeEventListener("keydown", onKeyDown);
+      document.removeEventListener("pointerdown", onPointerDown);
+      desktop.removeEventListener("change", onResize);
+    };
+  }, [open]);
+
+  function navigateFromMenu(event, href) {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey)
+      return;
+    const target = document.getElementById(href.slice(1));
+    if (!target) return;
+    event.preventDefault();
+    // Move focus before making the closing overlay inert. Its absolute
+    // positioning lets native anchor scrolling begin without waiting for exit.
+    target.focus({ preventScroll: true });
+    setOpen(false);
+    cancelAnimationFrame(navigationFrame.current);
+    navigationFrame.current = requestAnimationFrame(() => {
+      if (window.location.hash !== href)
+        window.history.pushState(null, "", href);
+      target.scrollIntoView({ behavior: reducedMotion ? "instant" : "smooth" });
+    });
+  }
 
   return (
-    <motion.nav
-      initial={{ y: -80, opacity: 0 }}
-      animate={{ y: 0, opacity: 1 }}
-      transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-      className="fixed top-0 left-0 w-full z-50 border-b border-white/10 bg-black/55 backdrop-blur-xl"
-    >
-      <div className="max-w-7xl mx-auto px-6 py-5 flex justify-between items-center">
-        <motion.a
-          href="#"
-          whileHover={{ scale: 1.08, rotate: -2 }}
-          whileTap={{ scale: 0.92 }}
-          className="text-3xl font-black text-yellow-300"
-          aria-label="Back to top"
+    <header className="site-header" ref={headerRef}>
+      <nav className="shell nav-row" aria-label="Main navigation">
+        <a
+          className="wordmark"
+          href="#top"
+          aria-label="av. — Atharv Verma, back to top"
+          onClick={
+            open ? (event) => navigateFromMenu(event, "#top") : undefined
+          }
         >
-          AK
-        </motion.a>
-
-        <ul className="hidden md:flex gap-2 text-sm uppercase tracking-[3px] text-zinc-300">
-          {navLinks.map((link) => (
-            <li key={link.href}>
-              <motion.a
-                href={link.href}
-                whileHover={{ y: -2, color: "#fde68a" }}
-                whileTap={{ scale: 0.94 }}
-                className="relative block px-4 py-3 transition-colors after:absolute after:bottom-1 after:left-4 after:h-px after:w-0 after:bg-yellow-300 after:transition-all hover:after:w-[calc(100%-2rem)]"
-              >
-                {link.label}
-              </motion.a>
-            </li>
+          av<span>.</span>
+        </a>
+        <div className="desktop-navigation">
+          {links.map(({ href, label }) => (
+            <a key={href} href={href}>
+              {label}
+            </a>
           ))}
-        </ul>
-
-        <motion.button
-          onClick={() => setOpen((value) => !value)}
-          whileHover={{ scale: 1.06, borderColor: "rgba(250,204,21,0.45)" }}
-          whileTap={{ scale: 0.9 }}
-          className="md:hidden rounded-md border border-white/15 p-2"
-          aria-label="Toggle navigation"
+        </div>
+        <a
+          className="nav-resume"
+          href={resumeUrl}
+          download="Atharv_Kumar_Verma_Resume.pdf"
         >
-          <AnimatePresence mode="wait" initial={false}>
-            <motion.span
-              key={open ? "x" : "menu"}
-              initial={{ opacity: 0, rotate: -45, scale: 0.7 }}
-              animate={{ opacity: 1, rotate: 0, scale: 1 }}
-              exit={{ opacity: 0, rotate: 45, scale: 0.7 }}
-              transition={{ duration: 0.18 }}
-              className="block"
+          Resume <span aria-hidden="true">+</span>
+        </a>
+        <button
+          ref={buttonRef}
+          className="menu-toggle"
+          type="button"
+          onClick={() => setOpen((value) => !value)}
+          aria-label="Toggle navigation"
+          aria-expanded={open}
+          aria-controls="mobile-navigation"
+        >
+          {open ? (
+            <X size={21} aria-hidden="true" />
+          ) : (
+            <Menu size={21} aria-hidden="true" />
+          )}
+        </button>
+        <m.div
+          ref={panelRef}
+          id="mobile-navigation"
+          className="mobile-navigation"
+          initial={false}
+          animate={{ height: open ? "auto" : 0, opacity: open ? 1 : 0 }}
+          transition={{
+            duration: reducedMotion ? 0 : 0.24,
+            ease: [0.22, 1, 0.36, 1],
+          }}
+          aria-hidden={!open}
+          inert={!open}
+        >
+          <div className="mobile-navigation-inner">
+            {links.map(({ href, label }) => (
+              <a
+                key={href}
+                href={href}
+                onClick={(event) => navigateFromMenu(event, href)}
+              >
+                {label}
+              </a>
+            ))}
+            <a
+              href={resumeUrl}
+              download="Atharv_Kumar_Verma_Resume.pdf"
+              onClick={() => {
+                buttonRef.current?.focus({ preventScroll: true });
+                setOpen(false);
+              }}
             >
-              {open ? <X /> : <Menu />}
-            </motion.span>
-          </AnimatePresence>
-        </motion.button>
-      </div>
-
-      <AnimatePresence>
-        {open && (
-          <motion.div
-            initial={{ height: 0, opacity: 0 }}
-            animate={{ height: "auto", opacity: 1 }}
-            exit={{ height: 0, opacity: 0 }}
-            transition={{ duration: 0.36, ease: [0.16, 1, 0.3, 1] }}
-            className="md:hidden overflow-hidden border-t border-white/10 bg-black/85 px-6"
-          >
-            <div className="flex flex-col gap-2 py-5">
-              {navLinks.map((link, index) => (
-                <motion.a
-                  key={link.href}
-                  href={link.href}
-                  onClick={() => setOpen(false)}
-                  initial={{ opacity: 0, x: -18 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  transition={{ delay: index * 0.04 }}
-                  whileTap={{ scale: 0.96 }}
-                  className="border border-white/10 bg-white/5 px-4 py-4 text-sm uppercase tracking-[4px]"
-                >
-                  {link.label}
-                </motion.a>
-              ))}
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
-    </motion.nav>
+              Download resume
+            </a>
+          </div>
+        </m.div>
+      </nav>
+    </header>
   );
-};
-
-export default Navbar;
+}

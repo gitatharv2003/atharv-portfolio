@@ -1,48 +1,31 @@
+import { LazyMotion, domAnimation, MotionConfig } from "framer-motion";
 import Navbar from "./components/Navbar";
 import Hero from "./components/Hero";
-import About from "./components/About";
-import Skills from "./components/Skills";
 import Projects from "./components/Projects";
-import Education from "./components/Education";
+import Skills from "./components/Skills";
+import About from "./components/About";
+import AdditionalBuilds from "./components/AdditionalBuilds";
 import Contact from "./components/Contact";
 import Footer from "./components/Footer";
 
-import ScrollProgress from "./components/ScrollProgress";
-import FloatingBackground from "./components/FloatingBackground";
-import SmoothScroll from "./components/SmoothScroll";
-import CursorAura from "./components/CursorAura";
-import ActionRipple from "./components/ActionRipple";
-
-function App() {
+export default function App() {
   return (
-    <div className="relative isolate min-h-screen bg-[#060606] text-white overflow-x-hidden">
-
-      <SmoothScroll />
-      <ScrollProgress />
-      <CursorAura />
-      <ActionRipple />
-      <FloatingBackground />
-
-      <div className="relative z-10">
+    <LazyMotion features={domAnimation} strict>
+      <MotionConfig reducedMotion="user">
+        <a className="skip-link" href="#main-content">
+          Skip to content
+        </a>
         <Navbar />
-
-        <Hero />
-
-        <About />
-
-        <Skills />
-
-        <Projects />
-
-        <Education />
-
-        <Contact />
-
+        <main id="main-content" tabIndex={-1}>
+          <Hero />
+          <Projects />
+          <Skills />
+          <About />
+          <AdditionalBuilds />
+          <Contact />
+        </main>
         <Footer />
-      </div>
-
-    </div>
+      </MotionConfig>
+    </LazyMotion>
   );
 }
-
-export default App;

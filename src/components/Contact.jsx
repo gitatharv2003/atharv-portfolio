@@ -1,62 +1,56 @@
-import { Mail, Phone, MapPin } from "lucide-react";
-import { motion } from "framer-motion";
+import { Mail, MapPin, Phone } from "lucide-react";
+import Reveal from "./Reveal";
 
-const contactItems = [
-  { icon: Mail, label: "Email", value: "atharvkumar182@gmail.com", href: "mailto:atharvkumar182@gmail.com" },
-  { icon: Phone, label: "Phone", value: "+91 7310483130", href: "tel:+917310483130" },
-  { icon: MapPin, label: "Location", value: "Varanasi, India", href: "https://maps.google.com/?q=Varanasi%2C%20India" },
-];
-
-const Contact = () => {
+export default function Contact() {
   return (
     <section
       id="contact"
-      className="mx-auto max-w-7xl px-4 py-20 sm:px-6 sm:py-24 lg:py-32"
+      className="contact-section shell"
+      tabIndex={-1}
+      aria-labelledby="contact-title"
     >
-
-      <p className="text-sm uppercase tracking-[3px] text-yellow-300 sm:tracking-[6px]">
-        Contact
-      </p>
-
-      <h2 className="mb-10 mt-4 text-4xl font-black sm:text-5xl md:mb-16 md:text-7xl">
-        Let's Connect
-      </h2>
-
-      <div className="grid md:grid-cols-3 gap-5">
-
-        {contactItems.map(({ icon: Icon, label, value, href }, index) => (
-          <motion.a
-            key={label}
-            href={href}
-            target={label === "Location" ? "_blank" : undefined}
-            rel={label === "Location" ? "noreferrer" : undefined}
-            initial={{ opacity: 0, y: 44 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.35 }}
-            transition={{ duration: 0.7, delay: index * 0.08, ease: [0.16, 1, 0.3, 1] }}
-            whileHover={{ y: -8, scale: 1.018, borderColor: "rgba(250,204,21,0.38)" }}
-            whileTap={{ scale: 0.97 }}
-            className="group relative overflow-hidden border border-white/10 bg-black/45 p-5 backdrop-blur-xl sm:p-8"
+      <Reveal className="contact-card">
+        <div>
+          <p className="eyebrow">GET IN TOUCH</p>
+          <h2 id="contact-title">
+            Let's talk about
+            <br />
+            <span>what's next.</span>
+          </h2>
+        </div>
+        <div className="contact-copy">
+          <p>
+            I'm looking for an entry-level data analyst opportunity where I can
+            contribute and keep learning.
+          </p>
+          <a
+            className="contact-email button button-primary"
+            href="mailto:atharvkumar182@gmail.com"
           >
-            <div className="absolute inset-0 bg-gradient-to-br from-yellow-300/10 via-transparent to-violet-300/10 opacity-0 transition duration-500 group-hover:opacity-100" />
-            <motion.div
-              whileHover={{ rotate: -8, scale: 1.12 }}
-              className="relative inline-flex"
-            >
-              <Icon className="text-yellow-300" size={35} />
-            </motion.div>
-            <p className="relative mt-8 text-xs uppercase tracking-[2px] text-zinc-500 sm:text-sm sm:tracking-[4px]">
-              {label}
-            </p>
-            <p className="relative mt-3 break-words text-base font-semibold sm:text-lg">
-              {value}
-            </p>
-          </motion.a>
-        ))}
-
-      </div>
+            <Mail size={16} aria-hidden="true" />
+            Get in touch
+          </a>
+          <p className="contact-address">atharvkumar182@gmail.com</p>
+          <div className="contact-meta">
+            <a href="tel:+917310483130">
+              <Phone size={14} aria-hidden="true" />
+              +91 7310483130
+            </a>
+            <span>
+              <MapPin size={14} aria-hidden="true" />
+              Varanasi, India · Open to relocate
+            </span>
+          </div>
+          <a
+            className="contact-linkedin"
+            href="https://www.linkedin.com/in/atharv-kumar-verma"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Connect on LinkedIn
+          </a>
+        </div>
+      </Reveal>
     </section>
   );
-};
-
-export default Contact;
+}

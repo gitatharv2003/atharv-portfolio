@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <rect width="1200" height="630" fill="#0e0f0f"/>
+  <text x="72" y="122" font-family="Arial,sans-serif" font-size="18" fill="#bdc6bd" letter-spacing="2">ATHARV KUMAR VERMA / DATA ANALYST</text>
+  <g font-family="Arial,sans-serif" font-size="80" letter-spacing="-3" fill="#f2f3ef"><text x="66" y="262">Turning data</text><text x="66" y="354">into clearer</text><text x="66" y="446" fill="#dfed97">decisions.</text></g>
+  <text x="825" y="206" fill="#a7b2a8" font-family="Arial,sans-serif" font-size="13" letter-spacing="1">POWER BI / SALES PROJECT</text>
+  <text x="825" y="270" fill="#dfed97" font-family="Arial,sans-serif" font-size="48" letter-spacing="-2">645K</text>
+  <text x="825" y="300" fill="#bdc9bd" font-family="Arial,sans-serif" font-size="14">Total revenue</text>
+  <rect x="825" y="319" width="260" height="5" rx="2" fill="#dfed97"/>
+  <text x="825" y="395" fill="#f2f3ef" font-family="Arial,sans-serif" font-size="48" letter-spacing="-2">296K</text>
+  <text x="825" y="425" fill="#bdc9bd" font-family="Arial,sans-serif" font-size="14">Gross profit</text>
+  <rect x="825" y="444" width="119.32" height="5" rx="2" fill="#68766a"/>
+  <path d="M72 525H1128" stroke="#ffffff18"/>
+  <text x="72" y="568" fill="#a7ada9" font-family="Arial,sans-serif" font-size="16">SQL / Power BI / Python / Excel</text>
+</svg>
