@@ -1,30 +1,37 @@
 import cineflowImage from "../assets/cineflow.webp";
 import galleryImage from "../assets/gallery.webp";
+import salesDashboard from "../assets/analytics/sales-dashboard.png";
+import hrDashboard from "../assets/analytics/hr-dashboard.png";
 
-// Reported project measures, not business impact or live data.
+// Rounded sales totals agree with the published project README and dashboard.
 export const salesMetrics = [
-  { id: "revenue", label: "Total revenue", value: "645K", amount: 645000 },
-  { id: "profit", label: "Gross profit", value: "296K", amount: 296000 },
+  { id: "revenue", label: "Total revenue", value: "645K", amount: 645223.18 },
+  { id: "profit", label: "Gross profit", value: "296K", amount: 296384.25 },
   { id: "margin", label: "Gross margin", value: "45.94%" },
   { id: "quantity", label: "Quantity sold", value: "6,698" },
   { id: "orders", label: "Orders", value: "2,707" },
 ];
-export const salesInsights = {
-  onlineStoreShare: 40,
-  leadingCategory: "Camping",
-  categoryShare: "28.7%",
-  leadingCountries: ["UK", "Germany"],
-};
-
 export const analyticsProjects = [
   {
     id: "sales-analysis",
     title: "Executive Sales Dashboard",
     category: "Business intelligence",
     summary:
-      "The bigger picture behind the numbers. An interactive Power BI report exploring sales, profitability, and what drives them.",
+      "An executive Power BI report exploring revenue, gross profit, products, and sales channels across 2,707 records and 17 countries.",
     tools: ["Power BI", "DAX", "Data modeling"],
     role: "Dashboard development & analysis",
+    visual: "dashboard",
+    image: salesDashboard,
+    imageWidth: 1302,
+    imageHeight: 730,
+    imageAlt:
+      "Executive sales dashboard with revenue and gross profit measures, monthly comparisons, country rankings, channel revenue, and product-category gross profit.",
+    source:
+      "https://github.com/gitatharv2003/Executive-Sales-Dashboard-Power-BI",
+    artifact: {
+      label: "Power BI file",
+      href: "https://github.com/gitatharv2003/Executive-Sales-Dashboard-Power-BI/blob/main/Executive_Level_Dashboard.pbix",
+    },
     details: [
       {
         heading: "The question",
@@ -36,11 +43,49 @@ export const analyticsProjects = [
       },
       {
         heading: "What the data showed",
-        body: "The UK and Germany led revenue. Online Store drove 40% of sales, and Camping was the leading category at 28.7%. The report compared monthly revenue and profit, with reported revenue of 70K in June and 36K in February.",
+        body: "Online Store contributed 40.3% of total revenue. The United Kingdom led country revenue at approximately 74.4K, while Camping generated the highest category gross profit at approximately 84.9K. June had the highest monthly revenue at 69.5K and February the lowest at 35.6K. Category findings use gross profit, matching the report's underlying measure.",
       },
       {
         heading: "The result",
         body: "An interactive report bringing key measures, monthly comparisons, top and bottom five countries, channel mix, and category share into a single analytical view.",
+      },
+    ],
+  },
+  {
+    id: "hr-analytics",
+    title: "HR Analytics Dashboard",
+    category: "Workforce analytics",
+    summary:
+      "An interactive Power BI dashboard exploring 1,000 employee records through workforce distributions, location breakdowns, and historical hiring patterns.",
+    tools: ["Power BI", "Power Query", "DAX"],
+    role: "Dashboard development & descriptive analysis",
+    visual: "dashboard",
+    image: hrDashboard,
+    imageWidth: 1305,
+    imageHeight: 730,
+    imageAlt:
+      "HR analytics dashboard showing 1,000 employee records, 25% remote workers, 75% headquarters workers, an average age of 38.55, department and state distributions, and historical hiring trends.",
+    source: "https://github.com/gitatharv2003/HR-Analytics-Power-BI",
+    artifact: {
+      label: "Power BI file",
+      href: "https://github.com/gitatharv2003/HR-Analytics-Power-BI/blob/main/HR_Analytics_Project.pbix",
+    },
+    details: [
+      {
+        heading: "The question",
+        body: "How are employee records distributed across departments, locations, and demographic groups, and how do hiring counts vary by year?",
+      },
+      {
+        heading: "My approach",
+        body: "Built a Power BI report from CSV data using Power Query and DAX, with interactive slicers for department, location, gender, and state. The report brings together workforce distributions and historical hiring trends.",
+      },
+      {
+        heading: "What the data showed",
+        body: "The report covers 1,000 employee records: 75% headquarters-based and 25% remote, with an average age of 38.55 years. Engineering is the largest department, Ohio accounts for 82.4% of records, and historical hiring peaked in 2004.",
+      },
+      {
+        heading: "The result",
+        body: "A descriptive workforce dashboard, supported by the Power BI file, a business-insights document, and a project presentation. The published screenshot provides a preview of the report; interactive filters are available in the Power BI file.",
       },
     ],
   },
@@ -52,6 +97,12 @@ export const analyticsProjects = [
       "From related tables to useful answers. A PostgreSQL project investigating books, customers, orders, and remaining stock.",
     tools: ["PostgreSQL", "SQL", "Relational data"],
     role: "Database design & SQL analysis",
+    visual: "schema",
+    source: "https://github.com/gitatharv2003/Online-Bookstore-SQL-Analysis",
+    artifact: {
+      label: "SQL queries",
+      href: "https://github.com/gitatharv2003/Online-Bookstore-SQL-Analysis/blob/main/03_sales_analysis.sql",
+    },
     details: [
       {
         heading: "The question",
@@ -67,7 +118,7 @@ export const analyticsProjects = [
       },
       {
         heading: "The result",
-        body: "A structured set of 20 queries covering sales, customer activity, and inventory questions, bringing together relational database design and practical SQL analysis.",
+        body: "A structured set of 20 queries covering sales, customer activity, and inventory questions. The repository provides the PostgreSQL schema and query scripts; running the imports requires the matching Books, Customers, and Orders CSV files.",
       },
     ],
   },

@@ -1,9 +1,13 @@
-import { Database, BookOpen, Users, ShoppingBag, ScanLine } from "lucide-react";
 import {
-  analyticsProjects,
-  salesInsights,
-  supportingProject,
-} from "../data/projects";
+  Database,
+  BookOpen,
+  Users,
+  ShoppingBag,
+  ScanLine,
+  Code2,
+  FileText,
+} from "lucide-react";
+import { analyticsProjects, supportingProject } from "../data/projects";
 import Reveal from "./Reveal";
 
 function CaseStudy({ project, label = "Read case study" }) {
@@ -28,45 +32,59 @@ function CaseStudy({ project, label = "Read case study" }) {
   );
 }
 
-function SalesVisual() {
+function DashboardVisual({ project }) {
   return (
-    <div
-      className="project-visual sales-visual"
-      aria-label="Online Store accounted for 40 percent of sales. Camping was the leading category at 28.7 percent."
-    >
-      <div className="visual-topline">
-        <span>CHANNEL SPOTLIGHT</span>
-        <span className="visual-chip">Power BI</span>
-      </div>
-      <div
-        className="channel-donut"
-        style={{ "--share": `${salesInsights.onlineStoreShare}%` }}
+    <div className="dashboard-visual">
+      <a
+        className="dashboard-preview"
+        href={project.image}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label={`View full dashboard: ${project.title}`}
       >
-        <div>
-          <strong>
-            {salesInsights.onlineStoreShare}
-            <span>%</span>
-          </strong>
-          <p>share of sales</p>
-        </div>
-      </div>
-      <p className="channel-name">
-        <span aria-hidden="true" />
-        Online Store
-      </p>
-      <div className="sales-visual-footer">
-        <div>
-          <span>Leading category</span>
-          <strong>
-            {salesInsights.leadingCategory}{" "}
-            <small>{salesInsights.categoryShare}</small>
-          </strong>
-        </div>
-        <div>
-          <span>Leading revenue countries</span>
-          <strong>{salesInsights.leadingCountries.join(" · ")}</strong>
-        </div>
-      </div>
+        <img
+          src={project.image}
+          alt={project.imageAlt}
+          width={project.imageWidth}
+          height={project.imageHeight}
+          loading="lazy"
+          decoding="async"
+        />
+        <span className="dashboard-preview-caption">
+          View full dashboard<span aria-hidden="true">+</span>
+        </span>
+      </a>
+    </div>
+  );
+}
+
+function ProjectLinks({ project }) {
+  return (
+    <div className="project-links" aria-label={`${project.title} resources`}>
+      {project.source && (
+        <a
+          className="project-source"
+          href={project.source}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={`View source for ${project.title}`}
+        >
+          <Code2 size={15} aria-hidden="true" />
+          View source
+        </a>
+      )}
+      {project.artifact && (
+        <a
+          className="project-artifact"
+          href={project.artifact.href}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={`${project.artifact.label} for ${project.title}`}
+        >
+          <FileText size={15} aria-hidden="true" />
+          {project.artifact.label}
+        </a>
+      )}
     </div>
   );
 }
@@ -142,10 +160,14 @@ export default function Projects() {
         <p>From business dashboards to relational analysis.</p>
       </Reveal>
       <div className="analytics-projects">
-        {analyticsProjects.map((project, index) => (
+        {analyticsProjects.map((project) => (
           <Reveal key={project.id}>
             <article className="project-card" id={project.id}>
-              {index === 0 ? <SalesVisual /> : <SchemaVisual />}
+              {project.visual === "schema" ? (
+                <SchemaVisual />
+              ) : (
+                <DashboardVisual project={project} />
+              )}
               <div className="project-copy">
                 <p className="meta-label">{project.category}</p>
                 <h3>{project.title}</h3>
@@ -156,6 +178,7 @@ export default function Projects() {
                   ))}
                 </ul>
                 <p className="project-role">{project.role}</p>
+                <ProjectLinks project={project} />
                 <CaseStudy project={project} />
               </div>
             </article>

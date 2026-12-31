@@ -494,94 +494,60 @@ ol {
   font-weight: 500;
   letter-spacing: 0.08em;
 }
-.visual-chip {
-  color: #a7b2ab;
-  font-size: 0.75rem;
-  letter-spacing: 0;
-}
-.channel-donut {
-  --share: 40%;
-  width: 186px;
-  height: 186px;
-  padding: 13px;
-  margin: 27px auto 16px;
-  border-radius: 50%;
-  background: conic-gradient(var(--accent) var(--share), #303832 var(--share));
-  transform: rotate(-90deg);
-}
-.channel-donut > div {
-  height: 100%;
-  width: 100%;
-  border-radius: 50%;
-  background: var(--surface);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  transform: rotate(90deg);
-}
-.channel-donut strong {
-  font-family: "Manrope Variable", sans-serif;
-  font-size: 3rem;
-  font-weight: 500;
-  letter-spacing: -0.06em;
-}
-.channel-donut strong span {
-  font-size: 1.5rem;
-  color: #b2beb1;
-  margin-left: 3px;
-}
-.channel-donut p {
-  color: #a8b4ab;
-  font-size: 0.75rem;
-  margin-top: 4px;
-}
-.channel-name {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  font-size: 0.75rem;
-  color: #d0d8cf;
-}
-.channel-name > span {
-  width: 5px;
-  height: 5px;
-  background: var(--accent);
-}
-.sales-visual-footer {
-  display: grid;
-  grid-template-columns: 1fr 1.1fr;
-  gap: 18px;
-  margin-top: auto;
-  padding-top: 26px;
-}
-.sales-visual-footer > div {
-  border-top: 1px solid #ffffff13;
-  padding-top: 14px;
-}
-.sales-visual-footer span {
-  display: block;
-  font-size: 0.75rem;
-  line-height: 1.5;
-  color: #a7b3a9;
-}
-.sales-visual-footer strong {
-  display: block;
-  margin-top: 8px;
-  font-size: 0.875rem;
-  font-weight: 400;
-  color: #dce3d9;
-  line-height: 1.6;
-}
-.sales-visual-footer small {
-  font-size: 0.75rem;
-  color: #bbc7b9;
-  margin-left: 5px;
-}
+
 .project-copy {
   min-width: 0;
   padding-top: 14px;
+}
+.dashboard-visual {
+  min-width: 0;
+}
+.dashboard-preview {
+  display: block;
+}
+.dashboard-preview img {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: #f3f4f3;
+  border: 1px solid #ffffff18;
+  border-radius: 8px;
+}
+.dashboard-preview-caption {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  margin-top: 14px;
+  color: #b3beb0;
+  font-size: 0.8125rem;
+  transition: color var(--fast) var(--ease);
+}
+.dashboard-preview-caption > span {
+  color: var(--accent);
+}
+.project-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+  margin-top: 22px;
+}
+.project-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding-block: 5px;
+  color: #c3cebc;
+  font-size: 0.8125rem;
+  text-decoration: underline;
+  text-decoration-color: #5d6b54;
+  text-underline-offset: 6px;
+  transition: color var(--fast) var(--ease);
+}
+@media (hover: hover) and (pointer: fine) {
+  .dashboard-preview:hover .dashboard-preview-caption,
+  .project-links a:hover {
+    color: var(--accent);
+  }
 }
 .project-copy > .meta-label {
   font-size: 0.75rem;
@@ -1301,15 +1267,11 @@ ol {
     min-height: 385px;
     padding-inline: 21px;
   }
-  .sales-visual-footer {
-    gap: 14px;
-  }
+
   .sales-visual-footer strong {
     font-size: 0.8125rem;
   }
-  .sales-visual-footer small {
-    font-size: 0.75rem;
-  }
+
   .schema-table > div {
     gap: 7px;
     padding: 11px 10px;
@@ -1397,9 +1359,7 @@ ol {
   .analytics-projects {
     gap: 40px;
   }
-  .sales-visual-footer strong {
-    font-size: 1rem;
-  }
+
   .sales-visual-footer small {
     font-size: 0.75rem;
   }
@@ -1583,29 +1543,21 @@ ol {
   .visual-topline {
     font-size: 0.75rem;
   }
-  .visual-chip {
-    font-size: 0.75rem;
-  }
+
   .channel-donut {
     width: 175px;
     height: 175px;
     margin-top: 27px;
   }
-  .channel-donut strong {
-    font-size: 2.875rem;
-  }
+
   .channel-donut p {
     font-size: 0.75rem;
   }
-  .sales-visual-footer {
-    gap: 13px;
-  }
+
   .sales-visual-footer span {
     font-size: 0.75rem;
   }
-  .sales-visual-footer strong {
-    font-size: 0.8125rem;
-  }
+
   .sales-visual-footer small {
     font-size: 0.75rem;
     margin-left: 3px;

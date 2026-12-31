@@ -23,13 +23,23 @@ Deploy the generated `dist/` directory to a static host. Configure the Vite base
 ## Content and design
 
 - Hero, sales project measures, and CSS data graphics introduce the analytics focus.
-- Native expandable case studies describe Power BI and PostgreSQL work. BookScan AI is explicitly presented as a team project with a tester contribution.
+- Native expandable case studies feature Executive Sales Dashboard, HR Analytics Dashboard, and Online Bookstore Analysis, with verified GitHub and report/query links. BookScan AI is explicitly presented as a team project with a tester contribution.
 - Skills describe capabilities rather than arbitrary proficiency percentages.
 - The journey distinguishes training, internship experience, a job simulation, and education.
 - CineFlow and Gallery Showcase retain their original live and source destinations as supporting frontend work.
 - Contact uses email, telephone, and LinkedIn links; there is no inactive contact form.
 
-Project content and figures live in `src/data/projects.js`. Figures come from the supplied resume and are project measures, not claimed business improvements. Graphics are portfolio summaries, not screenshots or live Power BI embeds. No currency, complete time series, SQL output, or external analytics demo is invented. Add verified URLs and actual artifacts when available.
+Project content and figures live in `src/data/projects.js`. The analytics projects were checked against their published GitHub READMEs, artifacts, and SQL scripts on 31 December 2026. Headline sales totals are rounded for display; the comparison bars use the documented totals. Sales category findings use gross profit, matching the report's underlying measure.
+
+Sales and HR previews are the original, unchanged `Dashboard.png` files from their respective repositories, stored locally in `src/assets/analytics/`. Each opens at full size, with separate source and Power BI file links. These are static report previews; interactive filters are available in the Power BI files. The SQL relationship diagram remains a conceptual summary, with links to the actual schema repository and 20-query script. The SQL imports require matching CSV inputs, which are not present in the reviewed public file tree.
+
+Sources:
+
+- [Executive Sales Dashboard](https://github.com/gitatharv2003/Executive-Sales-Dashboard-Power-BI)
+- [HR Analytics Dashboard](https://github.com/gitatharv2003/HR-Analytics-Power-BI)
+- [Online Bookstore SQL Analysis](https://github.com/gitatharv2003/Online-Bookstore-SQL-Analysis)
+
+Figures describe project datasets and reports. No business improvement, currency code, complete time series, SQL result, or live analytics embed is invented.
 
 The downloadable resume is `public/resume.pdf`, copied unchanged from the supplied document. The website uses the selected `gitatharv2003` main profile; the unchanged resume retains the account printed in its original content.
 

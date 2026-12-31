@@ -95,7 +95,7 @@ test("mobile touch navigation scrolls, closes, and respects the sticky header", 
 test("case studies support native keyboard disclosure", async () => {
   await withPage({}, async (page) => {
     const summaries = page.locator("#projects details > summary");
-    assert.equal(await summaries.count(), 3);
+    assert.equal(await summaries.count(), 4);
     for (const summary of await summaries.all()) {
       await summary.scrollIntoViewIfNeeded();
       await summary.focus();
@@ -241,9 +241,63 @@ test("the portfolio works without WebGL", async () => {
   }
 });
 
-test("project links remain real destinations and analytics cards have no fake links", async () => {
+test("analytics projects have their verified repositories and report/query links", async () => {
   await withPage({}, async (page) => {
-    assert.equal(await page.locator("#projects a").count(), 0);
+    const expected = [
+      {
+        id: "sales-analysis",
+        repository: "Executive-Sales-Dashboard-Power-BI",
+        artifact: "Executive_Level_Dashboard.pbix",
+      },
+      {
+        id: "hr-analytics",
+        repository: "HR-Analytics-Power-BI",
+        artifact: "HR_Analytics_Project.pbix",
+      },
+      {
+        id: "sql-bookstore",
+        repository: "Online-Bookstore-SQL-Analysis",
+        artifact: "03_sales_analysis.sql",
+      },
+    ];
+    assert.deepEqual(
+      await page
+        .locator("#projects .project-card")
+        .evaluateAll((cards) => cards.map((card) => card.id)),
+      expected.map(({ id }) => id),
+    );
+    for (const { id, repository, artifact } of expected) {
+      const card = page.locator(`#${id}`);
+      const source = `https://github.com/gitatharv2003/${repository}`;
+      assert.equal(
+        await card.locator(".project-source").getAttribute("href"),
+        source,
+      );
+      assert.equal(
+        await card.locator(".project-artifact").getAttribute("href"),
+        `${source}/blob/main/${artifact}`,
+      );
+      for (const link of await card.locator(".project-links a").all()) {
+        assert.equal(await link.getAttribute("target"), "_blank");
+        assert.equal(await link.getAttribute("rel"), "noopener noreferrer");
+      }
+    }
+    assert.equal(await page.locator('#projects a[href="#"]').count(), 0);
+    assert.equal(
+      await page
+        .locator("#projects")
+        .getByRole("link", { name: /live demo/i })
+        .count(),
+      0,
+    );
+    assert.equal(
+      await page.locator("#hr-analytics .schema-diagram").count(),
+      0,
+    );
+    assert.equal(
+      await page.locator("#sql-bookstore .schema-diagram").count(),
+      1,
+    );
     const links = page.locator("#builds .build-links a");
     assert.equal(await links.count(), 4);
     for (const link of await links.all()) {
@@ -252,6 +306,55 @@ test("project links remain real destinations and analytics cards have no fake li
         /^https:\/\/(github\.com|[^/]+\.vercel\.app)\//,
       );
       assert.equal(await link.getAttribute("rel"), "noopener noreferrer");
+    }
+  });
+});
+
+test("real dashboard previews load, open at full size, and preserve case-study interaction", async () => {
+  await withPage({}, async (page, context) => {
+    for (const [id, file] of [
+      ["sales-analysis", "sales-dashboard.png"],
+      ["hr-analytics", "hr-dashboard.png"],
+    ]) {
+      const card = page.locator(`#${id}`);
+      const image = card.locator(".dashboard-preview img");
+      await image.scrollIntoViewIfNeeded();
+      await image.evaluate((img) =>
+        img.complete && img.naturalWidth > 0
+          ? Promise.resolve()
+          : new Promise((resolve, reject) => {
+              img.onload = resolve;
+              img.onerror = () =>
+                reject(new Error("Dashboard preview failed to load"));
+            }),
+      );
+      const preview = card.locator(".dashboard-preview");
+      const href = new URL(await preview.getAttribute("href"), server.origin)
+        .href;
+      assert.equal(await image.evaluate((img) => img.currentSrc), href);
+      const response = await context.request.get(href);
+      assert.equal(response.status(), 200);
+      assert.match(response.headers()["content-type"], /^image\/png/);
+      assert.equal(
+        hash(await response.body()),
+        hash(
+          await readFile(
+            new URL(`../src/assets/analytics/${file}`, import.meta.url),
+          ),
+        ),
+      );
+      const [popup] = await Promise.all([
+        page.waitForEvent("popup"),
+        preview.click(),
+      ]);
+      await popup.waitForLoadState("load");
+      assert.equal(popup.url(), href);
+      await popup.close();
+      await card.locator("summary").click();
+      assert.equal(
+        await card.locator("details").evaluate((el) => el.open),
+        true,
+      );
     }
   });
 });
