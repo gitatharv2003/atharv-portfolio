@@ -1,24 +1,36 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { m, useReducedMotion } from "framer-motion";
 import { Menu, X } from "lucide-react";
+import { FaGithub, FaLinkedinIn } from "react-icons/fa6";
 
-const links = [
-  { label: "Work", href: "#projects" },
-  { label: "Skills", href: "#skills" },
-  { label: "About", href: "#about" },
-  { label: "Contact", href: "#contact" },
-];
+import useSectionNavigation, {
+  sections as links,
+} from "./useSectionNavigation";
 const resumeUrl = `${import.meta.env.BASE_URL}resume.pdf`;
 
 export default function Navbar() {
   const [open, setOpen] = useState(false);
   const reducedMotion = useReducedMotion();
+  const { active, scrolled } = useSectionNavigation(setOpen, reducedMotion);
   const buttonRef = useRef(null);
   const headerRef = useRef(null);
   const panelRef = useRef(null);
-  const navigationFrame = useRef(0);
+  const desktopRef = useRef(null);
 
-  useEffect(() => () => cancelAnimationFrame(navigationFrame.current), []);
+  useLayoutEffect(() => {
+    const nav = desktopRef.current;
+    const selected = nav.querySelector("[aria-current]");
+    function positionHighlight() {
+      if (!selected.offsetWidth) return;
+      nav.style.setProperty("--active-x", selected.offsetLeft + "px");
+      nav.style.setProperty("--active-width", selected.offsetWidth + "px");
+    }
+    positionHighlight();
+    const observer = new ResizeObserver(positionHighlight);
+    observer.observe(nav);
+    return () => observer.disconnect();
+  }, [active]);
+
   useEffect(() => {
     function onKeyDown(event) {
       if (event.key === "Escape") {
@@ -54,51 +66,46 @@ export default function Navbar() {
     };
   }, [open]);
 
-  function navigateFromMenu(event, href) {
-    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey)
-      return;
-    const target = document.getElementById(href.slice(1));
-    if (!target) return;
-    event.preventDefault();
-    // Move focus before making the closing overlay inert. Its absolute
-    // positioning lets native anchor scrolling begin without waiting for exit.
-    target.focus({ preventScroll: true });
-    setOpen(false);
-    cancelAnimationFrame(navigationFrame.current);
-    navigationFrame.current = requestAnimationFrame(() => {
-      if (window.location.hash !== href)
-        window.history.pushState(null, "", href);
-      target.scrollIntoView({ behavior: reducedMotion ? "instant" : "smooth" });
-    });
-  }
-
   return (
-    <header className="site-header" ref={headerRef}>
+    <header className="site-header" ref={headerRef} data-scrolled={scrolled}>
       <nav className="shell nav-row" aria-label="Main navigation">
         <a
           className="wordmark"
           href="#top"
           aria-label="av. — Atharv Verma, back to top"
-          onClick={
-            open ? (event) => navigateFromMenu(event, "#top") : undefined
-          }
         >
           av<span>.</span>
         </a>
-        <div className="desktop-navigation">
+        <div className="desktop-navigation" ref={desktopRef}>
+          <span className="nav-highlight" aria-hidden="true" />
           {links.map(({ href, label }) => (
-            <a key={href} href={href}>
+            <a
+              key={href}
+              href={href}
+              aria-current={active === href ? "location" : undefined}
+            >
               {label}
             </a>
           ))}
         </div>
-        <a
-          className="nav-resume"
-          href={resumeUrl}
-          download="Atharv_Kumar_Verma_Resume.pdf"
-        >
-          Resume <span aria-hidden="true">+</span>
-        </a>
+        <div className="nav-socials">
+          <a
+            href="https://github.com/gitatharv2003"
+            aria-label="GitHub"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <FaGithub aria-hidden="true" size={19} />
+          </a>
+          <a
+            href="https://www.linkedin.com/in/atharv-kumar-verma"
+            aria-label="LinkedIn"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <FaLinkedinIn aria-hidden="true" size={17} />
+          </a>
+        </div>
         <button
           ref={buttonRef}
           className="menu-toggle"
@@ -132,7 +139,7 @@ export default function Navbar() {
               <a
                 key={href}
                 href={href}
-                onClick={(event) => navigateFromMenu(event, href)}
+                aria-current={active === href ? "location" : undefined}
               >
                 {label}
               </a>

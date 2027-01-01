@@ -9,6 +9,7 @@ import {
 } from "lucide-react";
 import { analyticsProjects, supportingProject } from "../data/projects";
 import Reveal from "./Reveal";
+import SalesSnapshot from "./SalesSnapshot";
 
 function CaseStudy({ project, label = "Read case study" }) {
   return (
@@ -21,6 +22,7 @@ function CaseStudy({ project, label = "Read case study" }) {
         </span>
       </summary>
       <div className="case-study-content">
+        {project.id === "sales-analysis" && <SalesSnapshot />}
         {project.details.map(({ heading, body }) => (
           <div key={heading}>
             <h4>{heading}</h4>
@@ -155,7 +157,9 @@ export default function Projects() {
       <Reveal className="section-heading">
         <div>
           <p className="eyebrow">ANALYTICS</p>
-          <h2 id="projects-title">Selected work.</h2>
+          <h2 id="projects-title">
+            Selected <em>work.</em>
+          </h2>
         </div>
         <p>From business dashboards to relational analysis.</p>
       </Reveal>

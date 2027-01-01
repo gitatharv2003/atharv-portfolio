@@ -8,17 +8,20 @@
     "build": "vite build",
     "lint": "eslint .",
     "preview": "vite preview",
+    "social-preview": "npm run build && node scripts/social-preview.mjs",
     "test:e2e": "npm run build && node --test tests/portfolio.test.mjs",
     "check:budget": "npm run build && node scripts/check-budget.mjs"
   },
   "dependencies": {
     "@fontsource-variable/inter": "^6.0.1",
     "@fontsource-variable/manrope": "^6.0.0",
+    "@fontsource/instrument-serif": "^6.0.1",
     "@tailwindcss/vite": "^4.3.0",
     "framer-motion": "^12.40.0",
     "lucide-react": "^1.17.0",
     "react": "^19.2.6",
     "react-dom": "^19.2.6",
+    "react-icons": "^5.7.0",
     "tailwindcss": "^4.3.0"
   },
   "devDependencies": {

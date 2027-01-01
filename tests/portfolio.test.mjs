@@ -56,7 +56,7 @@ test("mobile touch navigation scrolls, closes, and respects the sticky header", 
         "mobile-navigation",
       );
       assert.equal(await toggle.getAttribute("aria-expanded"), "false");
-      for (const id of ["projects", "skills", "about", "contact"]) {
+      for (const id of ["projects", "skills", "about", "builds", "contact"]) {
         await toggle.tap();
         assert.equal(await toggle.getAttribute("aria-expanded"), "true");
         await page.locator(`#mobile-navigation a[href="#${id}"]`).tap();
@@ -130,13 +130,96 @@ test("section anchors and keyboard skip navigation work", async () => {
         .evaluate((el) => document.activeElement === el),
       true,
     );
-    for (const id of ["projects", "skills", "about", "contact"]) {
+    for (const id of [
+      "projects",
+      "skills",
+      "about",
+      "builds",
+      "contact",
+      "top",
+    ]) {
       assert.equal(await page.locator(`[id="${id}"]`).count(), 1);
       await page.locator(`.desktop-navigation a[href="#${id}"]`).click();
       assert.equal(new URL(page.url()).hash, `#${id}`);
-      assert.ok(await page.locator(`#${id} h2`).isVisible());
+      assert.ok(await page.locator(`#${id} :is(h1, h2)`).first().isVisible());
+      await page
+        .locator(
+          `.desktop-navigation a[href="#${id}"][aria-current="location"]`,
+        )
+        .waitFor({ timeout: 3000 });
     }
     assert.equal(await page.locator("#education").count(), 1);
+  });
+});
+
+test("Work scrolls smoothly, the highlight slides, and new input takes over", async () => {
+  await withPage({ reducedMotion: "no-preference" }, async (page) => {
+    const nav = page.locator(".desktop-navigation");
+    const samples = await nav.evaluate(async (el) => {
+      const work = el.querySelector('a[href="#projects"]');
+      const marker = el.querySelector(".nav-highlight");
+      const left = () => marker.getBoundingClientRect().left;
+      const start = left();
+      const end = work.getBoundingClientRect().left;
+      const offset = parseFloat(
+        getComputedStyle(document.documentElement).scrollPaddingTop,
+      );
+      const target =
+        document.querySelector("#projects").getBoundingClientRect().top -
+        offset;
+      const positions = [];
+      let sliding = false;
+      work.click();
+      const deadline = performance.now() + 2500;
+      while (performance.now() < deadline && scrollY < target - 1) {
+        await new Promise(requestAnimationFrame);
+        sliding ||= left() > start + 1 && left() < end - 1;
+        positions.push(scrollY);
+      }
+      return {
+        sliding,
+        positions,
+        target,
+        aligned: Math.abs(left() - end) < 1,
+      };
+    });
+    assert.ok(samples.sliding && samples.aligned);
+    assert.ok(new Set(samples.positions).size > 5);
+    assert.ok(Math.abs(samples.positions.at(-1) - samples.target) < 2);
+    assert.ok(samples.positions.every((y, i, a) => !i || y >= a[i - 1]));
+
+    await nav.getByText("Contact").click();
+    await page.waitForFunction((y) => scrollY > y + 50, samples.target);
+    assert.equal(await nav.locator("[aria-current]").innerText(), "Contact");
+    await nav.getByText("Home").click();
+    await page.waitForFunction(() => scrollY === 0);
+    await nav.getByText("Work").click();
+    await page.waitForFunction(() => scrollY > 50);
+    await page.mouse.wheel(0, -30);
+    await frames(page, 6);
+    const stopped = await page.evaluate(() => scrollY);
+    await frames(page, 8);
+    assert.equal(await page.evaluate(() => scrollY), stopped);
+    assert.ok(stopped < samples.target - 5);
+  });
+});
+
+test("the hero portrait leads to About and a full-size portrait", async () => {
+  await withPage({}, async (page) => {
+    await page.locator("#top .hero-identity").click();
+    assert.equal(new URL(page.url()).hash, "#about");
+    const link = page.getByRole("link", { name: /View full portrait/ });
+    const full = await link.locator("img").evaluate(async (image) => {
+      await image.decode();
+      return image.currentSrc;
+    });
+    const [popup] = await Promise.all([
+      page.waitForEvent("popup"),
+      link.click(),
+    ]);
+    await popup.waitForLoadState("load");
+    assert.equal(popup.url(), full);
+    await popup.close();
   });
 });
 
@@ -310,9 +393,9 @@ test("CineFlow and Prism link to their demos, source, and full screenshots", asy
       const card = page.locator(`#builds #${title.toLowerCase()}`);
       assert.equal(await card.locator("h3").innerText(), title);
       assert.deepEqual(
-        await card.locator(".build-links a").evaluateAll((links) =>
-          links.map((link) => link.href),
-        ),
+        await card
+          .locator(".build-links a")
+          .evaluateAll((links) => links.map((link) => link.href)),
         [
           `https://${domain}.vercel.app/`,
           `https://github.com/gitatharv2003/${repo}`,
@@ -605,7 +688,7 @@ test("hero entrance settles once without continuous animation", async () => {
   await withPage({ reducedMotion: "no-preference" }, async (page) => {
     await page.waitForFunction(
       () =>
-        [".hero-copy", ".hero-dashboard"].every((selector) => {
+        [".hero-copy", ".toolkit-strip"].every((selector) => {
           const style = getComputedStyle(document.querySelector(selector));
           const transform =
             style.transform === "none"
@@ -618,9 +701,9 @@ test("hero entrance settles once without continuous animation", async () => {
       null,
       { timeout: 1500 },
     );
-    const before = await page.locator(".hero-dashboard").boundingBox();
+    const before = await page.locator(".toolkit-strip").boundingBox();
     await frames(page, 8);
-    const after = await page.locator(".hero-dashboard").boundingBox();
+    const after = await page.locator(".toolkit-strip").boundingBox();
     // Compositor matrices may round the same subpixel geometry differently.
     for (const dimension of ["x", "y", "width", "height"]) {
       assert.ok(Math.abs(after[dimension] - before[dimension]) < 0.05);

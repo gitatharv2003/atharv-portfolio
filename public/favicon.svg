@@ -1,1 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#0e0f0f"/><text x="8" y="43" font-family="Arial,sans-serif" font-size="34" font-weight="700" letter-spacing="-3" fill="#f2f3ef">av</text><circle cx="53" cy="41" r="4" fill="#dfed97"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="dusk" x2=".3" y2="1">
+      <stop stop-color="#303666"/>
+      <stop offset="1" stop-color="#090c16"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="16" fill="url(#dusk)"/>
+  <text x="7" y="43" font-family="Arial,sans-serif" font-size="36" font-weight="700" letter-spacing="-3" fill="#fbf9f6">av</text>
+  <circle cx="53" cy="40" r="4" fill="#ffbd99"/>
+</svg>

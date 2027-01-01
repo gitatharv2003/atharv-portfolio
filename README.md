@@ -22,7 +22,7 @@ Deploy the generated `dist/` directory to a static host. Configure the Vite base
 
 ## Content and design
 
-- Hero, sales project measures, and CSS data graphics introduce the analytics focus.
+- The Varanasi riverfront introduces Atharv and his core tools. The Executive Sales Dashboard case study includes the revenue and profit comparison.
 - Native expandable case studies feature Executive Sales Dashboard, HR Analytics Dashboard, and Online Bookstore Analysis, with verified GitHub and report/query links. BookScan AI is explicitly presented as a team project with a tester contribution.
 - Skills describe capabilities rather than arbitrary proficiency percentages.
 - The journey distinguishes training, internship experience, a job simulation, and education.
@@ -43,9 +43,11 @@ Figures describe project datasets and reports. No business improvement, currency
 
 The downloadable resume is `public/resume.pdf`, copied unchanged from the supplied document. The website uses the selected `gitatharv2003` main profile; the unchanged resume retains the account printed in its original content.
 
-The visual system is in `src/index.css`: neutral charcoal, off-white typography, open layouts, and a restrained lime accent. The dashboard-led hero uses one quiet surface, with open project rows, grouped capabilities, a frameless timeline, and a dark closing section. Inter and Manrope are provided by local Fontsource packages. Font license notices are included in `public/fonts/`. Original project screenshots remain as editing sources; the application loads their optimized WebP versions.
+The visual system in `src/index.css` pairs a midnight background with peach highlights and translucent navigation inspired by CineFlow and Prism. The banner is an AI-generated interpretation of Varanasi at dusk. The supplied portrait uses a matching AI-edited background. The banner, portraits, and app screenshots are local WebP files. The full portrait is available in About.
 
-Motion uses short transform/opacity reveals and a consistent easing curve. The mobile navigation animates outside document flow, with closed links marked inert and hidden from assistive technology. Native case studies progressively enhance their open/close transitions through CSS feature queries; browsers without the required size/discrete transition features retain native disclosure behavior. Reduced-motion preferences disable both CSS and Framer Motion transitions.
+Inter, Manrope, and Instrument Serif are served from local Fontsource packages with notices in `public/fonts/`. Icons come from Lucide and React Icons, including [Font Awesome](https://fontawesome.com/license/free), [Simple Icons](https://simpleicons.org/), and [Phosphor](https://phosphoricons.com/).
+
+Section links ease into position below the sticky header. The glass highlight slides directly to the selected destination. A new click, wheel gesture, touch, or navigation key interrupts the scroll. The mobile menu keeps closed links inert and hidden from assistive technology. Case studies use native disclosures with CSS transitions where supported. Reduced-motion preferences skip the transitions, animated scrolling and Framer Motion reveals.
 
 ## Quality checks
 
@@ -61,4 +63,4 @@ The browser checks use the installed Playwright Chromium browser. On a fresh mac
 
 `check:budget` builds and checks JavaScript below 200 KB gzip, initial transfer below 750 KB at mobile and desktop sizes, and the absence of third-party runtime requests. Its preview uses port 4175. Both budgets exclude a user-initiated resume download. Automated accessibility checks complement keyboard and visual inspection; they do not establish complete conformance.
 
-Social sharing metadata uses the lightweight `public/social-preview.png`; its editable vector source is `public/social-preview.svg`.
+After changing the hero, run `npm run social-preview` to regenerate the 1200 × 630 sharing image in `public/social-preview.png`. Rebuild before deploying.

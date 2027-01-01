@@ -1,4 +1,4 @@
-import { Code2 } from "lucide-react";
+import { ArrowUpRight, Code2 } from "lucide-react";
 import { additionalBuilds } from "../data/projects";
 import Reveal from "./Reveal";
 
@@ -7,12 +7,15 @@ export default function AdditionalBuilds() {
     <section
       id="builds"
       className="section shell builds-section"
+      tabIndex={-1}
       aria-labelledby="builds-title"
     >
       <Reveal className="section-heading">
         <div>
-          <p className="eyebrow">ADDITIONAL BUILDS</p>
-          <h2 id="builds-title">Beyond data.</h2>
+          <p className="eyebrow">Web apps</p>
+          <h2 id="builds-title">
+            Beyond <em>data.</em>
+          </h2>
         </div>
         <p>Two React apps for film and photography.</p>
       </Reveal>
@@ -56,6 +59,7 @@ export default function AdditionalBuilds() {
                     aria-label={`Live demo of ${project.title}`}
                   >
                     Live demo
+                    <ArrowUpRight size={16} aria-hidden="true" />
                   </a>
                   <a
                     href={project.source}

@@ -44,7 +44,9 @@ export default function Skills() {
         <Reveal className="section-heading">
           <div>
             <p className="eyebrow">SKILLS</p>
-            <h2 id="skills-title">An analytical toolkit.</h2>
+            <h2 id="skills-title">
+              Analytical <em>toolkit.</em>
+            </h2>
           </div>
           <p>Practical skills, developed through projects.</p>
         </Reveal>

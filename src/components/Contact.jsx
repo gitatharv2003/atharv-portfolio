@@ -15,7 +15,7 @@ export default function Contact() {
           <h2 id="contact-title">
             Let's talk about
             <br />
-            <span>what's next.</span>
+            <em>what's next.</em>
           </h2>
         </div>
         <div className="contact-copy">

@@ -4,10 +4,7 @@ export default function SalesSnapshot() {
   const [revenue, profit, margin, quantity, orders] = salesMetrics;
   return (
     <figure className="sales-snapshot">
-      <figcaption className="snapshot-heading">
-        <p className="meta-label">POWER BI / SALES PROJECT</p>
-        <h2>Sales overview.</h2>
-      </figcaption>
+      <figcaption className="meta-label">Sales overview</figcaption>
       <div className="snapshot-totals">
         {[revenue, profit].map((metric) => (
           <div
