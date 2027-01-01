@@ -298,14 +298,53 @@ test("analytics projects have their verified repositories and report/query links
       await page.locator("#sql-bookstore .schema-diagram").count(),
       1,
     );
-    const links = page.locator("#builds .build-links a");
-    assert.equal(await links.count(), 4);
-    for (const link of await links.all()) {
-      assert.match(
-        await link.getAttribute("href"),
-        /^https:\/\/(github\.com|[^/]+\.vercel\.app)\//,
+  });
+});
+
+test("CineFlow and Prism link to their demos, source, and full screenshots", async () => {
+  await withPage({}, async (page) => {
+    for (const [title, domain, repo] of [
+      ["CineFlow", "cineflow-green-psi", "cineflow"],
+      ["Prism", "gallery-app-kohl-delta", "Gallery-app"],
+    ]) {
+      const card = page.locator(`#builds #${title.toLowerCase()}`);
+      assert.equal(await card.locator("h3").innerText(), title);
+      assert.deepEqual(
+        await card.locator(".build-links a").evaluateAll((links) =>
+          links.map((link) => link.href),
+        ),
+        [
+          `https://${domain}.vercel.app/`,
+          `https://github.com/gitatharv2003/${repo}`,
+        ],
       );
-      assert.equal(await link.getAttribute("rel"), "noopener noreferrer");
+      for (const link of await card.locator("a").all()) {
+        assert.equal(await link.getAttribute("target"), "_blank");
+        assert.equal(await link.getAttribute("rel"), "noopener noreferrer");
+      }
+      for (const device of ["desktop", "mobile"]) {
+        const preview = card.getByRole("link", {
+          name: `View full ${title} ${device} screenshot`,
+        });
+        const image = preview.locator("img");
+        await image.scrollIntoViewIfNeeded();
+        const src = await image.evaluate(async (img) => {
+          await img.decode();
+          return img.currentSrc;
+        });
+        const [popup] = await Promise.all([
+          page.waitForEvent("popup"),
+          preview.click(),
+        ]);
+        await popup.waitForLoadState("load");
+        assert.equal(popup.url(), src);
+        const file =
+          title.toLowerCase() + (device === "mobile" ? "-mobile" : "");
+        const asset = new URL(`../src/assets/${file}.webp`, import.meta.url);
+        const response = await page.request.get(src);
+        assert.equal(hash(await response.body()), hash(await readFile(asset)));
+        await popup.close();
+      }
     }
   });
 });

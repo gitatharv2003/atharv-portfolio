@@ -1,5 +1,7 @@
 import cineflowImage from "../assets/cineflow.webp";
-import galleryImage from "../assets/gallery.webp";
+import cineflowMobile from "../assets/cineflow-mobile.webp";
+import prismImage from "../assets/prism.webp";
+import prismMobile from "../assets/prism-mobile.webp";
 import salesDashboard from "../assets/analytics/sales-dashboard.png";
 import hrDashboard from "../assets/analytics/hr-dashboard.png";
 
@@ -147,24 +149,50 @@ export const additionalBuilds = [
   {
     id: "cineflow",
     title: "CineFlow",
-    image: cineflowImage,
-    width: 1120,
-    height: 535,
+    screenshots: [
+      {
+        device: "desktop",
+        image: cineflowImage,
+        width: 1280,
+        height: 1012,
+        alt: "CineFlow features Ramayana Part 1 above a row of six editor’s picks.",
+      },
+      {
+        device: "mobile",
+        image: cineflowMobile,
+        width: 780,
+        height: 1688,
+        alt: "CineFlow on mobile with trailer controls, movie posters, and bottom navigation.",
+      },
+    ],
     description:
-      "A responsive movie discovery interface for exploring trending, popular, and top-rated films.",
-    tools: ["React", "Tailwind CSS"],
+      "Explore 42 Indian and international films, watch trailers, and save a watchlist in your browser.",
+    tools: ["React", "Express", "MongoDB"],
     live: "https://cineflow-green-psi.vercel.app/",
     source: "https://github.com/gitatharv2003/cineflow",
   },
   {
-    id: "gallery-showcase",
-    title: "Gallery Showcase",
-    image: galleryImage,
-    width: 1120,
-    height: 532,
+    id: "prism",
+    title: "Prism",
+    screenshots: [
+      {
+        device: "desktop",
+        image: prismImage,
+        width: 1280,
+        height: 1012,
+        alt: "Prism in light mode with Fuji at Dusk above a masonry photo gallery.",
+      },
+      {
+        device: "mobile",
+        image: prismMobile,
+        width: 780,
+        height: 1688,
+        alt: "Prism in dark mode with a mobile search bar, photo filters, and a two-column gallery.",
+      },
+    ],
     description:
-      "An image gallery built around responsive layouts, image previews, and a clear browsing experience.",
-    tools: ["React", "CSS"],
+      "Search photos by subject or photographer, switch between masonry and square layouts, and save favorites.",
+    tools: ["React", "CSS", "Picsum API"],
     live: "https://gallery-app-kohl-delta.vercel.app/",
     source: "https://github.com/gitatharv2003/Gallery-app",
   },

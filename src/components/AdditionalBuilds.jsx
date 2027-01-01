@@ -14,21 +14,33 @@ export default function AdditionalBuilds() {
           <p className="eyebrow">ADDITIONAL BUILDS</p>
           <h2 id="builds-title">Beyond data.</h2>
         </div>
-        <p>A few explorations in frontend development.</p>
+        <p>Two React apps for film and photography.</p>
       </Reveal>
       <div className="builds-grid">
         {additionalBuilds.map((project) => (
           <Reveal key={project.id}>
-            <article className="build-card">
-              <div className="build-image">
-                <img
-                  src={project.image}
-                  alt={`${project.title} interface preview`}
-                  width={project.width}
-                  height={project.height}
-                  loading="lazy"
-                  decoding="async"
-                />
+            <article className="build-card" id={project.id}>
+              <div className="build-screenshots">
+                {project.screenshots.map((shot) => (
+                  <a
+                    key={shot.device}
+                    className="build-image"
+                    style={{ flex: shot.width / shot.height }}
+                    href={shot.image}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`View full ${project.title} ${shot.device} screenshot`}
+                  >
+                    <img
+                      src={shot.image}
+                      alt={shot.alt}
+                      width={shot.width}
+                      height={shot.height}
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  </a>
+                ))}
               </div>
               <div className="build-copy">
                 <div className="build-heading">

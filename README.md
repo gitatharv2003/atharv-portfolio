@@ -26,7 +26,7 @@ Deploy the generated `dist/` directory to a static host. Configure the Vite base
 - Native expandable case studies feature Executive Sales Dashboard, HR Analytics Dashboard, and Online Bookstore Analysis, with verified GitHub and report/query links. BookScan AI is explicitly presented as a team project with a tester contribution.
 - Skills describe capabilities rather than arbitrary proficiency percentages.
 - The journey distinguishes training, internship experience, a job simulation, and education.
-- CineFlow and Gallery Showcase retain their original live and source destinations as supporting frontend work.
+- [CineFlow](https://cineflow-green-psi.vercel.app/) and [Prism](https://gallery-app-kohl-delta.vercel.app/) show desktop and mobile screenshots captured from the live demos. Each screenshot opens at full size. Prism shows its light theme on desktop and dark theme on mobile. CineFlow's public demo saves watchlists in the browser. Its [full project](https://github.com/gitatharv2003/cineflow) also includes an Express API and MongoDB.
 - Contact uses email, telephone, and LinkedIn links; there is no inactive contact form.
 
 Project content and figures live in `src/data/projects.js`. The analytics projects were checked against their published GitHub READMEs, artifacts, and SQL scripts on 31 December 2026. Headline sales totals are rounded for display; the comparison bars use the documented totals. Sales category findings use gross profit, matching the report's underlying measure.
