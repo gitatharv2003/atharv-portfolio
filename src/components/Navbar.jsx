@@ -1,6 +1,6 @@
-import { useEffect, useLayoutEffect, useRef, useState } from "react";
-import { m, useReducedMotion } from "framer-motion";
-import { Menu, X } from "lucide-react";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
+import { useReducedMotion } from "framer-motion";
+import { Download, Menu, X } from "lucide-react";
 import { FaGithub, FaLinkedinIn } from "react-icons/fa6";
 
 import useSectionNavigation, {
@@ -9,9 +9,13 @@ import useSectionNavigation, {
 const resumeUrl = `${import.meta.env.BASE_URL}resume.pdf`;
 
 export default function Navbar() {
-  const [open, setOpen] = useState(false);
+  const [menu, setMenu] = useState("closed");
+  const open = menu === "open";
   const reducedMotion = useReducedMotion();
-  const { active, scrolled } = useSectionNavigation(setOpen, reducedMotion);
+  const onNavigate = useCallback(() => {
+    setMenu((state) => (state === "open" ? "selected" : state));
+  }, []);
+  const { active, scrolled } = useSectionNavigation(onNavigate, reducedMotion);
   const buttonRef = useRef(null);
   const headerRef = useRef(null);
   const panelRef = useRef(null);
@@ -35,14 +39,14 @@ export default function Navbar() {
     function onKeyDown(event) {
       if (event.key === "Escape") {
         buttonRef.current?.focus({ preventScroll: true });
-        setOpen(false);
+        setMenu("closed");
       }
     }
     function onPointerDown(event) {
       if (!headerRef.current?.contains(event.target)) {
         if (panelRef.current?.contains(document.activeElement))
           buttonRef.current?.focus({ preventScroll: true });
-        setOpen(false);
+        setMenu("closed");
       }
     }
     const desktop = window.matchMedia("(min-width: 800px)");
@@ -52,7 +56,7 @@ export default function Navbar() {
         headerRef.current
           ?.querySelector(".desktop-navigation a")
           ?.focus({ preventScroll: true });
-      setOpen(false);
+      setMenu("closed");
     }
     if (open) {
       document.addEventListener("keydown", onKeyDown);
@@ -110,31 +114,30 @@ export default function Navbar() {
           ref={buttonRef}
           className="menu-toggle"
           type="button"
-          onClick={() => setOpen((value) => !value)}
+          onClick={() => setMenu(open ? "closed" : "open")}
           aria-label="Toggle navigation"
           aria-expanded={open}
           aria-controls="mobile-navigation"
         >
-          {open ? (
-            <X size={21} aria-hidden="true" />
-          ) : (
-            <Menu size={21} aria-hidden="true" />
-          )}
+          <Menu size={21} aria-hidden="true" />
+          <X size={21} aria-hidden="true" />
         </button>
-        <m.div
+        <div
           ref={panelRef}
           id="mobile-navigation"
           className="mobile-navigation"
-          initial={false}
-          animate={{ height: open ? "auto" : 0, opacity: open ? 1 : 0 }}
-          transition={{
-            duration: reducedMotion ? 0 : 0.24,
-            ease: [0.22, 1, 0.36, 1],
-          }}
+          data-menu={menu}
           aria-hidden={!open}
           inert={!open}
         >
           <div className="mobile-navigation-inner">
+            <span
+              className="nav-highlight"
+              aria-hidden="true"
+              style={{
+                "--active-index": links.findIndex(({ href }) => href === active),
+              }}
+            />
             {links.map(({ href, label }) => (
               <a
                 key={href}
@@ -149,13 +152,14 @@ export default function Navbar() {
               download="Atharv_Kumar_Verma_Resume.pdf"
               onClick={() => {
                 buttonRef.current?.focus({ preventScroll: true });
-                setOpen(false);
+                setMenu("closed");
               }}
             >
               Download resume
+              <Download size={17} aria-hidden="true" />
             </a>
           </div>
-        </m.div>
+        </div>
       </nav>
     </header>
   );

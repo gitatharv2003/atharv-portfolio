@@ -21,7 +21,7 @@ const scrollKeys = new Set([
   "Tab",
 ]);
 
-export default function useSectionNavigation(setOpen, reducedMotion) {
+export default function useSectionNavigation(onNavigate, reducedMotion) {
   const [active, setActive] = useState("#top");
   const [scrolled, setScrolled] = useState(false);
 
@@ -74,7 +74,7 @@ export default function useSectionNavigation(setOpen, reducedMotion) {
       event.preventDefault();
       cancelAnimationFrame(frame);
       target.focus({ preventScroll: true });
-      setOpen(false);
+      onNavigate();
       setActive(link.hash);
       if (window.location.hash !== link.hash) {
         window.history.pushState(null, "", link.hash);
@@ -126,7 +126,7 @@ export default function useSectionNavigation(setOpen, reducedMotion) {
       listeners.abort();
       cancelAnimationFrame(frame);
     };
-  }, [setOpen, reducedMotion]);
+  }, [onNavigate, reducedMotion]);
 
   return { active, scrolled };
 }

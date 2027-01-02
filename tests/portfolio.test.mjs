@@ -92,6 +92,52 @@ test("mobile touch navigation scrolls, closes, and respects the sticky header", 
   );
 });
 
+test("mobile glass slides to the tapped row before the menu disappears", async () => {
+  await withPage(
+    {
+      viewport: { width: 390, height: 844 },
+      isMobile: true,
+      hasTouch: true,
+      reducedMotion: "no-preference",
+    },
+    async (page) => {
+      await page.getByRole("button", { name: "Toggle navigation" }).tap();
+      const panel = page.locator("#mobile-navigation");
+      const result = await panel.evaluate(async (el) => {
+        await Promise.all(el.getAnimations().map((a) => a.finished));
+        const glass = el.querySelector(".nav-highlight");
+        const home = el.querySelector('[href="#top"]');
+        const apps = el.querySelector('[href="#builds"]');
+        const center = (node) => {
+          const rect = node.getBoundingClientRect();
+          return rect.top + rect.height / 2;
+        };
+        const aligned =
+          Math.abs(center(glass) - center(home)) < 1 &&
+          Math.abs(glass.offsetHeight - home.offsetHeight) < 1;
+        apps.click();
+        let sliding = false;
+        let landed = false;
+        const deadline = performance.now() + 1200;
+        while (performance.now() < deadline && el.clientHeight > 0) {
+          await new Promise(requestAnimationFrame);
+          if (Number(getComputedStyle(el).opacity) < 0.5) break;
+          const y = center(glass);
+          sliding ||= y > center(home) + 2 && y < center(apps) - 2;
+          landed ||= Math.abs(y - center(apps)) < 2;
+        }
+        return { aligned, sliding, landed, inert: el.inert };
+      });
+      assert.deepEqual(result, {
+        aligned: true,
+        sliding: true,
+        landed: true,
+        inert: true,
+      });
+    },
+  );
+});
+
 test("case studies support native keyboard disclosure", async () => {
   await withPage({}, async (page) => {
     const summaries = page.locator("#projects details > summary");
@@ -643,7 +689,7 @@ test("reduced-motion menu and disclosure changes finish without transitions", as
         ),
         true,
       );
-      await toggle.tap();
+      await panel.getByRole("link", { name: "Work" }).tap();
       await frames(page);
       assert.equal(
         await panel.evaluate(

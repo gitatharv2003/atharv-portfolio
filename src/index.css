@@ -216,8 +216,7 @@ h2 em {
   opacity: 0;
   transition: opacity 240ms var(--ease);
 }
-.site-header[data-scrolled="true"]::before,
-.site-header:has(.menu-toggle[aria-expanded="true"])::before {
+.site-header[data-scrolled="true"]::before {
   opacity: 1;
 }
 .nav-row {
@@ -273,11 +272,13 @@ h2 em {
 }
 .nav-highlight {
   position: absolute;
+  pointer-events: none;
+  border-radius: inherit;
+}
+.desktop-navigation .nav-highlight {
   inset: 5px auto 5px 0;
   width: var(--active-width, 0px);
   transform: translate3d(var(--active-x, 0px), 0, 0);
-  pointer-events: none;
-  border-radius: inherit;
   background: linear-gradient(#ffffff38, #ffffff1a);
   box-shadow:
     inset 0 0 0 1px #ffffff30,
@@ -301,38 +302,144 @@ h2 em {
 }
 .menu-toggle {
   display: none;
+  transition:
+    background-color var(--fast) var(--ease),
+    transform 300ms var(--ease);
+}
+.menu-toggle[aria-expanded="true"] {
+  background-color: #ffffff24;
+}
+.menu-toggle:active {
+  transform: scale(0.92);
+}
+.menu-toggle svg {
+  grid-area: 1 / 1;
+  transition:
+    transform 380ms var(--ease),
+    opacity var(--fast) ease;
+}
+.menu-toggle[aria-expanded="false"] svg:last-child,
+.menu-toggle[aria-expanded="true"] svg:first-child {
+  transform: rotate(-55deg) scale(0.6);
+  opacity: 0;
 }
 .mobile-navigation {
+  --dismiss-delay: 0ms;
   position: absolute;
   top: 100%;
   left: 0;
   width: 100%;
-  overflow: hidden;
+  max-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
   pointer-events: none;
-  border-radius: 22px;
-  box-shadow: 0 18px 50px #01041470;
+  border-radius: 32px;
+  background:
+    linear-gradient(135deg, #ffffff20, transparent 44%, #bdb4ff0d),
+    linear-gradient(#0b1026aa 25%, #0b1026c4 70%, #0b1026e0);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  backdrop-filter: blur(24px) saturate(180%);
+  box-shadow:
+    inset 0 0 0 1px #ffffff30,
+    inset 0 1px 1px #ffffff52,
+    inset 0 -1px 1px #c7ceff26,
+    0 18px 52px #01041466;
+  transform-origin: calc(100% - 22px) -16px;
+  transform: translateY(-10px) scale(0.82);
+  opacity: 0;
+  transition:
+    transform 210ms cubic-bezier(0.4, 0, 0.7, 0.2) var(--dismiss-delay),
+    opacity 180ms ease-in var(--dismiss-delay),
+    max-height 0s calc(var(--dismiss-delay) + 210ms);
+}
+.mobile-navigation[data-menu="selected"] {
+  /* Let the glass reach the tapped row while the page starts scrolling. */
+  --dismiss-delay: 240ms;
+}
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .mobile-navigation {
+    background: linear-gradient(135deg, #252b43, #151524);
+  }
 }
 .mobile-navigation[aria-hidden="false"] {
+  max-height: calc(100vh - var(--header-height) - 12px);
+  max-height: calc(100dvh - var(--header-height) - 12px);
   pointer-events: auto;
+  opacity: 1;
+  transform: none;
+  transition:
+    transform 480ms cubic-bezier(0.18, 0.95, 0.24, 1.1),
+    opacity var(--fast) ease-out;
 }
 .mobile-navigation-inner {
-  padding: 6px 24px 12px;
-  background: linear-gradient(130deg, #20273e, #151524);
-  border: 1px solid #ffffff26;
-  border-radius: inherit;
+  position: relative;
+  display: grid;
+  grid-auto-rows: 1fr;
+  padding: 9px;
+}
+.mobile-navigation .nav-highlight {
+  /* The first grid cell gives the glass exactly one row of travel per link. */
+  grid-area: 1 / 1 / 2 / 2;
+  inset: 0;
+  border-radius: 999px;
+  background:
+    radial-gradient(ellipse at 90% 100%, #dedbff24, transparent 45%),
+    radial-gradient(ellipse at 15% 0%, #ffffff29, transparent 55%),
+    linear-gradient(115deg, #ffffff21, #ffffff10 60%, #dad6ff29);
+  box-shadow:
+    inset 0 0 0 1px #ffffff38,
+    inset 1px 1px 1px #ffffff80,
+    inset -1px -1px 1px #dedbff59,
+    inset 0 0 10px #ffffff10,
+    0 3px 10px #070c222b;
+  translate: 0 calc(var(--active-index) * 100%);
+  transition: translate 420ms cubic-bezier(0.2, 0.94, 0.23, 1.04);
+}
+.mobile-navigation[data-menu="selected"] .nav-highlight {
+  animation: glass-settle 360ms ease-in-out;
+}
+@keyframes glass-settle {
+  35% {
+    scale: 0.98 1.13;
+  }
+  75% {
+    scale: 1.005 0.97;
+  }
 }
 .mobile-navigation a {
-  display: block;
-  padding: 13px 0;
-  border-bottom: 1px solid var(--border);
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 18px;
+  border-radius: 999px;
   font-size: 1rem;
+  font-weight: 500;
+  line-height: 1.5;
+  transition:
+    background-color var(--fast) var(--ease),
+    transform 300ms var(--ease);
 }
 .mobile-navigation a[aria-current] {
-  color: var(--accent);
+  color: white;
+  font-weight: 650;
+}
+.mobile-navigation a:focus-visible {
+  outline-offset: -2px;
+}
+.mobile-navigation a:active {
+  background-color: #ffffff18;
+  transform: scale(0.98);
 }
 .mobile-navigation a:last-child {
   color: var(--lilac);
-  border: 0;
+}
+.mobile-navigation a:last-child::before {
+  content: "";
+  position: absolute;
+  inset: 0 18px auto;
+  height: 1px;
+  background: var(--border);
 }
 
 /* Keep the skyline and the boat clear of the introduction. */
@@ -1339,6 +1446,7 @@ h2 em {
 
 @media (hover: hover) and (pointer: fine) {
   .desktop-navigation a:not([aria-current]):hover,
+  .mobile-navigation a:not([aria-current]):hover,
   .nav-socials a:hover,
   .button-secondary:hover {
     background-color: #ffffff20;
@@ -1667,15 +1775,20 @@ h2 em {
 }
 @media (prefers-reduced-transparency: reduce) {
   .desktop-navigation,
+  .mobile-navigation,
   .nav-socials a,
   .menu-toggle,
   .hero-location,
   .button-secondary {
     background: #1c2133;
+    -webkit-backdrop-filter: none;
     backdrop-filter: none;
   }
 }
 @media (forced-colors: active) {
+  .mobile-navigation a[aria-current] {
+    text-decoration: underline;
+  }
   .hero h1 em {
     -webkit-text-fill-color: currentColor;
   }
